@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wutchaa Doinnn??????</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: #ffe4ec;
+    padding: 40px 30px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(255,20,147,0.35);
+    max-width: 90%;
+    position: relative;
+  }
+
+  h1 {
+    color: #ff1493;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    margin-bottom: 30px;
+    font-weight: normal;
+    color: #ff4f9a;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  #yesBtn {
+    background: #ff1493;
+    color: white;
+  }
+
+  #yesBtn:hover {
+    transform: scale(1.1);
+  }
+
+  #noBtn {
+    background: #ffb6c1;
+    color: #800040;
+    position: absolute;
+  }
+
+  .message {
+    font-size: 26px;
+    color: #ff1493;
+    margin-top: 25px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+  <h1>Hey Ovatiii ❤️</h1>
+  <h2>Wutchaaa doinnnn? 💌</h2>
+
+  <button id="yesBtn">Nothing 💖</button>
+  <button id="noBtn">have no time for this bulshit 🙄</button>
+
+  <div class="message hidden" id="loveMsg">
+    You do nothing onlyyyy, so instead
+    lets go out this valentines💕🌹🤪  
+  </div>
+</div>
+
+<audio id="song" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const msg = document.getElementById("loveMsg");
+  const song = document.getElementById("song");
+
+  function moveNoButton() {
+  const card = document.querySelector(".card");
+  const padding = 20;
+
+  const cardRect = card.getBoundingClientRect();
+
+  const maxX = cardRect.width - noBtn.offsetWidth - padding;
+  const maxY = cardRect.height - noBtn.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+noBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  if (navigator.vibrate) {
+    navigator.vibrate([120, 60, 120]);
+  }
+
+  moveNoButton();
+});
+
+  yesBtn.addEventListener("click", () => {
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    msg.classList.remove("hidden");
+    song.play();
+    startConfetti();
+  });
+
+  // ❤️ HEART CONFETTI
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let hearts = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 220; i++) {
+      hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 14 + 10,
+        speed: Math.random() * 3 + 2,
+        color: `hsl(${Math.random() * 360},100%,60%)`
+      });
+    }
+    requestAnimationFrame(update);
+  }
+
+  function drawHeart(x, y, size, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x - size, y - size, x - size * 2, y + size / 2, x, y + size * 1.6);
+    ctx.bezierCurveTo(x + size * 2, y + size / 2, x + size, y - size, x, y);
+    ctx.fill();
+  }
+
+  function update() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts.forEach(h => {
+      drawHeart(h.x, h.y, h.size, h.color);
+      h.y += h.speed;
+      if (h.y > canvas.height) h.y = -20;
+    });
+    requestAnimationFrame(update);
+  }
+</script>
+
+</body>
+</html>
